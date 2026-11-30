@@ -1,9 +1,0 @@
-=== Analisis tahap 4: protokol 'bebas' (250 s) ===
-Kontraksi terdeteksi: 33, diikuti perintah genggam: 26
-Latensi onset EMG → perintah servo: median 213 ms, p95 1206 ms   target p95 < 400 ms  [BELUM]
-  (belum termasuk waktu gerak mekanis servo 45°→70°; ukur dari video dan jumlahkan, mis. SG90 ±0,1 s/60° → ±40 ms)
-Keberhasilan genggam benda: 100 % (30/30)   target ≥ 80 %  [OK]
-  tisu            10/10
-  kertas          10/10
-  kabel           10/10
-Gambar: hasil/tahap4/benda/control_log_analisis.png
