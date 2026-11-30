@@ -1,0 +1,3 @@
+=== Analisis tahap 4: protokol 'bebas' (13 s) ===
+Tidak ada pasangan onset–perintah genggam untuk diukur latensinya.
+Gambar: hasil/tahap4/fallback/control_log_analisis.png

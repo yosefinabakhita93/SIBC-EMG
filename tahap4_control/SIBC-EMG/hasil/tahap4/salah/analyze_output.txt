@@ -1,0 +1,7 @@
+=== Analisis tahap 4: protokol 'salah' (120 s) ===
+Kontraksi terdeteksi: 11, diikuti perintah genggam: 11
+Latensi onset EMG → perintah servo: median 157 ms, p95 168 ms   target p95 < 400 ms  [OK]
+  (belum termasuk waktu gerak mekanis servo 45°→70°; ukur dari video dan jumlahkan, mis. SG90 ±0,1 s/60° → ±40 ms)
+Gerakan salah: 3 dalam 2.0 menit → 3.0 per 2 menit   target ≤ 3  [OK]
+Aba-aba genggam yang terlewat (servo tidak menggenggam): 0
+Gambar: hasil/tahap4/salah/control_log_analisis.png
