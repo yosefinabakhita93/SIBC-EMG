@@ -1,0 +1,39 @@
+Rekaman sesi 1:
+  S1_A_grip_20261117_121111.csv              subjek=A   label=grip  jendela=378
+  S1_A_relax_20261117_121043.csv             subjek=A   label=relax jendela=378
+  S1_B_grip_20261117_122227.csv              subjek=B   label=grip  jendela=378
+  S1_B_relax_20261117_122159.csv             subjek=B   label=relax jendela=378
+Total jendela: 1512 (rileks 756, genggam 756), blok independen: 16
+
+=== Persamaan keputusan hasil latih ===
+z = 2.766 + 3.237·(MAV − 2.44)/2.52 + 1.252·(RMS − 3.06)/3.12 + 5.872·(WL − 119.92)/108.36 - 0.198·(ZC − 17.00)/4.30
+P(grip) = 1 / (1 + e^(−z));  grip jika P > 0,6 → S70;  relax jika P < 0,4 → S45
+(cek: selisih maks persamaan numpy vs scikit-learn = 2.2e-16)
+
+=== Kenapa tiap fitur berbobot demikian ===
+Fitur  rata2 rileks  rata2 genggam  Cohen d   bobot w (terstandar)
+MAV            0.68           4.19     1.94   +3.237
+RMS            0.91           5.21     1.90   +1.252
+WL            40.75         199.09     2.14   +5.872
+ZC            18.44          15.57    -0.71   -0.198
+Korelasi antar-fitur (MAV, RMS, WL, ZC):
+  MAV  +1.00 +1.00 +0.98 -0.38
+  RMS  +1.00 +1.00 +0.98 -0.37
+  WL   +0.98 +0.98 +1.00 -0.31
+  ZC   -0.38 -0.37 -0.31 +1.00
+  Catatan: fitur yang saling berkorelasi tinggi (mis. MAV–RMS) 'berbagi' informasi,
+  sehingga bobot salah satunya bisa kecil/negatif walau fitur itu sendiri pemisah yang baik.
+
+=== Validasi silang per blok 5 s (sesi 1) ===
+Regresi logistik 4 fitur : akurasi 96.0 %   target >= 95 %  [OK]
+Ambang tunggal MAV       : akurasi 95.1 %
+Confusion matrix regresi logistik (baris = sebenarnya, kolom = prediksi):
+            relax  grip
+  relax       721    35
+  grip         26   730
+  akurasi subjek A: 98.7 %
+  akurasi subjek B: 93.3 %
+
+Model: model_tahap3.json
+Gambar: hasil/tahap3/tahap3_sebaran_fitur.png
+Ambang fallback Arduino (MAV comb, satuan 0,1 ADC): on=90, off=67  (akurasi aturan ini di data latih 97.2 %)

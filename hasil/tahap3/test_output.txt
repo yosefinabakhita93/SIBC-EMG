@@ -1,0 +1,20 @@
+Rekaman sesi 2:
+  S2_A_grip_20261117_122604.csv              subjek=A   label=grip  jendela=378
+  S2_A_relax_20261117_122537.csv             subjek=A   label=relax jendela=378
+  S2_B_grip_20261117_122746.csv              subjek=B   label=grip  jendela=378
+  S2_B_relax_20261117_122718.csv             subjek=B   label=relax jendela=378
+
+=== Uji sesi 2 (model dari sesi 1) ===
+Regresi logistik 4 fitur : akurasi 98.1 %   target >= 85 %  [OK]
+Ambang tunggal MAV       : akurasi 97.2 %
+Jendela ragu (0,4 ≤ P ≤ 0,6, ditahan histeresis): 1.0 %
+            relax  grip
+  relax       729    27
+  grip          2   754
+  akurasi subjek A: 99.7 %
+  akurasi subjek B: 96.4 %
+Rata-rata fitur sesi ini vs μ latih (pergeseran akibat elektroda dipasang ulang):
+  MAV  rileks      0.66  genggam      5.45  (μ latih 2.44)
+  RMS  rileks      0.87  genggam      6.78  (μ latih 3.06)
+  WL   rileks     39.47  genggam    257.72  (μ latih 119.92)
+  ZC   rileks     17.16  genggam     15.50  (μ latih 17.00)
