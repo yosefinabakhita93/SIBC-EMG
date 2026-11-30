@@ -1,0 +1,16 @@
+Rekaman bukti: hasil/tahap1/tahap1_rekam_20261117_111808.csv (rekaman 2, 17/11/2026 11:18)
+Laju sampel terukur saat merekam (judul PNG): 989 sampel/s; baud saat itu 230400 (±1 % baris rusak, lihat README)
+
+=== Bukti Tahap 1 ===
+Laju sampel terukur : 989.0 sampel/s   (target >= 490)
+Min / maks ADC      : 435 / 601   (saturasi jika 0 atau 1023)
+Sampel saturasi     : 0   (target 0)
+
+Segmen      Waktu     RMS mentah (ADC / mV)   RMS terfilter (ADC / mV)
+rileks       0-3  s     40.05 /   195.7           0.22 /     1.1
+genggam      3-7  s     43.34 /   211.8           1.99 /     9.7
+rileks       7-10 s     39.75 /   194.3           0.27 /     1.3
+
+Rasio RMS genggam / rileks (mentah)          = 1.09x   (target >= 5x)
+Rasio RMS genggam / rileks (terfilter)       = 8.19x   (filter tahap 2)
+

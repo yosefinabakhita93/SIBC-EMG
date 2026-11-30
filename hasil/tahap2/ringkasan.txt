@@ -1,0 +1,34 @@
+=== Ringkasan Tahap 2 ===
+Data                        : tahap1_rekam_20261117_111808.csv, 10000 sampel
+Filter                      : high-pass 20 Hz (orde 2), low-pass 45 Hz (orde 1), notch 50 Hz Q=5 ×2, notch 100 Hz Q=5; envelope low-pass 4 Hz (orde 1)
+Streaming == sekaligus      : selisih maks 0.0e+00  (kausal, bisa real-time)
+Respons teori               : -134.1 dB di 50 Hz, -80.3 dB di 100 Hz
+Komponen 50 Hz turun (PSD)  : 69.3 dB   target >= 20 dB  [OK]
+Komponen 100 Hz turun (PSD) : 46.4 dB
+Delay grup filter utama     : median 14.1 ms, maks 19.3 ms (20–40 Hz)   target < 20 ms  [OK]
+Delay grup envelope         : puncak 39.2 ms (0–4 Hz)   (info: envelope untuk tampilan; keputusan memakai sinyal terfilter)
+RMS rileks / genggam mentah : 39.90 / 43.34 ADC  → rasio 1.1x
+RMS rileks / genggam filter : 0.24 / 1.99 ADC  → rasio 8.1x
+Envelope rileks / genggam   : 0.20 / 1.55 ADC
+Lubang envelope saat genggam: 1.3 % sampel di bawah ambang tengah  target ~0 %  [OK]
+
+Gambar: hasil/tahap2/tahap2_bode.png
+        hasil/tahap2/tahap2_sinyal.png
+        hasil/tahap2/tahap2_spektrum.png
+
+=== Pembanding rancangan (data ini) ===
+Rancangan                                                  RMS rileks RMS genggam  Rasio  Delay med/maks (ms)
+Acuan awal: band-pass 20–450 o.4, notch 50 Q30                   9.34        9.01   1.0x       6.6 /  11.7
+Band-pass 10–40 o.8 (pratinjau tahap 1), notch Q5                0.34        2.45   7.3x      23.1 /  70.1
+HP 10 o.2, LP 45 o.1, notch 50 Q5 ×2, notch 100                  0.27        2.31   8.6x      11.8 /  27.6
+HP 20 o.2, LP 45 o.1, notch 50 Q5 ×2, notch 100  ← dipilih       0.24        1.99   8.1x      14.1 /  19.3
+HP 25 o.2, LP 45 o.1, notch 50 Q5 ×2, notch 100                  0.24        1.79   7.6x      14.6 /  20.2
+
+=== Trade-off envelope: kehalusan (lubang) vs delay ===
+Low-pass envelope       Lubang saat genggam  Delay maks (ms)
+   2 Hz orde 1                         0.0 %              75
+   3 Hz orde 1                         0.5 %              52
+   4 Hz orde 1                         1.3 %              39  ← dipilih
+   6 Hz orde 1                         4.4 %              26
+   8 Hz orde 1                         7.4 %              20
+  15 Hz orde 2                        14.6 %              18
